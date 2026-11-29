@@ -3,134 +3,222 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Convite Especial</title>
-  <style>
-    :root {
-      --bg: #f7f3ee;
-      --card: #fffdf9;
-      --text: #2f2a25;
-      --muted: #6f655d;
-      --accent: #9c6b4f;
-      --accent-soft: #ead8cc;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top, #efe2d6 0, transparent 45%),
-        linear-gradient(180deg, #fbf8f4, var(--bg));
-    }
-    .convite {
-      width: min(720px, 100%);
-      background: var(--card);
-      border: 1px solid #efe5dc;
-      box-shadow: 0 20px 60px rgba(60, 40, 20, 0.08);
-      padding: 56px 40px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .convite::before, .convite::after {
-      content: "";
-      position: absolute;
-      width: 140px;
-      height: 140px;
-      border: 1px solid var(--accent-soft);
-      border-radius: 50%;
-      opacity: 0.7;
-    }
-    .convite::before { top: -70px; left: -70px; }
-    .convite::after { bottom: -70px; right: -70px; }
-    .etiqueta {
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      font-size: 0.78rem;
-      color: var(--accent);
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(2.2rem, 6vw, 4rem);
-      font-weight: 500;
-      line-height: 1.1;
-      margin-bottom: 16px;
-    }
-    .mensagem {
-      max-width: 34rem;
-      margin: 0 auto 36px;
-      font-size: 1.08rem;
-      line-height: 1.8;
-      color: var(--muted);
-    }
-    .detalhes {
-      display: grid;
-      gap: 18px;
-      margin: 0 auto 36px;
-      max-width: 28rem;
-      padding: 28px 0;
-      border-top: 1px solid #eadfd4;
-      border-bottom: 1px solid #eadfd4;
-    }
-    .detalhe span {
-      display: block;
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-      font-family: Arial, sans-serif;
-    }
-    .detalhe strong {
-      font-size: 1.15rem;
-      font-weight: 500;
-    }
-    .confirmacao {
-      font-size: 0.98rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .confirmacao a {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid var(--accent-soft);
-    }
-    @media (max-width: 560px) {
-      .convite { padding: 44px 24px; }
-    }
-  </style>
+  <meta name="description" content="K-dev — desenvolvedor de software. Crio aplicações web modernas, rápidas e escaláveis do zero ao deploy.">
+  <meta name="theme-color" content="#0b0b10">
+  <title>K-dev — Desenvolvedor de software</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="convite">
-    <p class="etiqueta">Você está convidado</p>
-    <h1>Nome do Evento</h1>
-    <p class="mensagem">
-      Será uma alegria ter você conosco neste momento especial. Venha celebrar,
-      compartilhar boas histórias e criar memórias inesquecíveis.
-    </p>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-    <section class="detalhes" aria-label="Detalhes do evento">
-      <div class="detalhe">
-        <span>Data</span>
-        <strong>Sábado, 20 de Dezembro de 2026</strong>
-      </div>
-      <div class="detalhe">
-        <span>Horário</span>
-        <strong>19h00</strong>
-      </div>
-      <div class="detalhe">
-        <span>Local</span>
-        <strong>Nome do Local — Cidade, Estado</strong>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#inicio" aria-label="K-dev, voltar ao início">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>K-dev</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="menu" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <p class="badge"><span class="badge-dot" aria-hidden="true"></span> Disponível para novos projetos</p>
+          <h1>Transformo ideias em <span class="gradient-text">experiências digitais</span>.</h1>
+          <p class="lead">Sou desenvolvedor de software. Construo aplicações web modernas, rápidas e escaláveis — do primeiro rascunho ao deploy.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projetos">Ver projetos <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#contato">Fale comigo</a>
+          </div>
+          <dl class="stats">
+            <div class="stat">
+              <dt>Projetos entregues</dt>
+              <dd>30<span>+</span></dd>
+            </div>
+            <div class="stat">
+              <dt>Anos de experiência</dt>
+              <dd>5<span>+</span></dd>
+            </div>
+            <div class="stat">
+              <dt>Satisfação dos clientes</dt>
+              <dd>100<span>%</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-card-top">
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="code-file">dev.ts</span>
+            </div>
+            <pre class="code"><code><span class="c-key">const</span> <span class="c-var">dev</span> = {
+  nome: <span class="c-str">'K-dev'</span>,
+  foco: <span class="c-str">'web &amp; full-stack'</span>,
+  entregar: <span class="c-fn">function</span> (ideia) {
+    <span class="c-key">return</span> ideia.<span class="c-fn">codear</span>().<span class="c-fn">deploy</span>();
+  }
+};
+
+<span class="c-com">// pronto para o próximo projeto</span></code></pre>
+          </div>
+          <div class="float-card">
+            <span class="float-icon">✓</span>
+            <div>
+              <strong>Deploy concluído</strong>
+              <small>build passou em todos os testes</small>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <p class="confirmacao">
-      Confirme sua presença até 10/12 pelo WhatsApp:
-      <a href="https://wa.me/5500000000000">(00) 00000-0000</a>
-    </p>
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Sobre mim</p>
+          <h2>Código limpo, resultado real.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>Olá! Sou o <strong>K-dev</strong>, um desenvolvedor de software apaixonado por resolver problemas com tecnologia. Gosto de transformar requisitos complexos em interfaces simples e robustas.</p>
+            <p>Trabalho com atenção a detalhes, performance e acessibilidade — porque um bom produto precisa funcionar bem para todas as pessoas, em qualquer dispositivo.</p>
+            <a class="text-link" href="#contato">Vamos conversar sobre o seu projeto <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="skills reveal">
+            <div class="skill"><span>HTML &amp; CSS</span><div class="skill-bar"><i style="--level: 95%"></i></div></div>
+            <div class="skill"><span>JavaScript / TypeScript</span><div class="skill-bar"><i style="--level: 90%"></i></div></div>
+            <div class="skill"><span>React &amp; Next.js</span><div class="skill-bar"><i style="--level: 88%"></i></div></div>
+            <div class="skill"><span>Node.js &amp; APIs</span><div class="skill-bar"><i style="--level: 85%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="servicos">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">O que faço</p>
+          <h2>Serviços</h2>
+          <p class="section-subtitle">Soluções completas para tirar a sua ideia do papel e colocá-la online.</p>
+        </div>
+        <div class="cards-grid">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">&lt;/&gt;</div>
+            <h3>Desenvolvimento web</h3>
+            <p>Landing pages, sites institucionais e interfaces responsivas com foco em velocidade e conversão.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">⌘</div>
+            <h3>Aplicações full-stack</h3>
+            <p>Sistemas completos com API, banco de dados, autenticação e painel administrativo sob medida.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">⚡</div>
+            <h3>Performance &amp; consultoria</h3>
+            <p>Auditoria, otimização e boas práticas para deixar seu produto mais rápido, estável e escalável.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Portfólio</p>
+          <h2>Projetos em destaque</h2>
+          <p class="section-subtitle">Uma amostra do que já construí. Substitua estes exemplos pelos seus projetos reais.</p>
+        </div>
+        <div class="cards-grid projects-grid">
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-one" aria-hidden="true"><span>01</span></div>
+            <div class="project-body">
+              <h3>Plataforma de gestão</h3>
+              <p>Dashboard para acompanhar indicadores e gerenciar equipes em tempo real.</p>
+              <ul class="tags"><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-two" aria-hidden="true"><span>02</span></div>
+            <div class="project-body">
+              <h3>Loja virtual</h3>
+              <p>E-commerce completo com catálogo, carrinho, filtros e checkout integrado.</p>
+              <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>API</li></ul>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-thumb thumb-three" aria-hidden="true"><span>03</span></div>
+            <div class="project-body">
+              <h3>Site institucional</h3>
+              <p>Presença digital moderna, acessível e otimizada para mecanismos de busca.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="eyebrow">Contato</p>
+          <h2>Vamos criar algo juntos?</h2>
+          <p>Conte um pouco sobre a sua ideia. Respondo o mais rápido possível com um orçamento e um plano de ação.</p>
+          <ul class="contact-list">
+            <li><span aria-hidden="true">✉</span> contato@k-dev.com</li>
+            <li><span aria-hidden="true">◉</span> Remoto · Brasil</li>
+            <li><span aria-hidden="true">◷</span> Seg–Sex, 9h às 18h</li>
+          </ul>
+        </div>
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-row">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" required autocomplete="name">
+          </div>
+          <div class="form-row">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="voce@exemplo.com" required autocomplete="email">
+          </div>
+          <div class="form-row">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva seu projeto..." required></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Enviar mensagem <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#inicio" aria-label="K-dev, voltar ao início">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>K-dev</span>
+      </a>
+      <p>© <span id="year">2026</span> K-dev. Todos os direitos reservados.</p>
+      <a class="back-to-top" href="#inicio" aria-label="Voltar ao topo">↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
