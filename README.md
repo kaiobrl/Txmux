@@ -2,6 +2,10 @@
 
 Site pessoal/portfólio do Kaio, desenvolvedor de software. Landing page estática com apresentação, serviços, projetos em destaque e formulário de contato.
 
+## Demo
+
+- Site publicado: _adicione aqui o link do GitHub Pages/Netlify_
+
 ## Seções
 
 - **Início** — apresentação, CTA e métricas
@@ -34,11 +38,27 @@ Por ser um site estático, não há dependências para instalar.
 
 ```text
 .
-├── index.html    # Estrutura da página
-├── styles.css    # Estilos e responsividade
-├── script.js     # Menu, animações, validação e envio do formulário
-└── README.md     # Documentação do projeto
+├── index.html        # Estrutura da página
+├── styles.css        # Estilos e responsividade
+├── script.js         # Menu, animações, validação e envio do formulário
+├── favicon.svg       # Ícone do site
+├── og-image.png      # Imagem de preview social (1200x630)
+├── site.webmanifest  # Manifesto web/PWA básico
+├── robots.txt        # Regras para crawlers
+├── sitemap.xml       # Sitemap para SEO
+├── LICENSE           # Licença MIT
+└── README.md         # Documentação do projeto
 ```
+
+## Checklist antes de publicar
+
+- Substituir `https://SEU-DOMINIO.exemplo/` em `index.html`, `robots.txt` e `sitemap.xml` pela URL real.
+- Personalizar `og-image.png` (1200x630) com sua identidade visual e, se desejar, adicionar `apple-touch-icon.png`.
+- Conferir textos, projetos e links reais antes do deploy.
+
+## Licença
+
+Este projeto está sob a licença [MIT](LICENSE).
 
 ## Contato
 
