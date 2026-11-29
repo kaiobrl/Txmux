@@ -155,7 +155,7 @@
     formStatus.className = "form-status success";
 
     window.location.href =
-      "mailto: kaiogustavobrl@gmail.com?subject=" +
+      "mailto:kaiogustavobrl@gmail.com?subject=" +
       encodeURIComponent(subject) +
       "&body=" +
       encodeURIComponent(body);

@@ -2,6 +2,10 @@
 
 Site pessoal/portfólio do Kaio, desenvolvedor de software. Landing page estática com apresentação, serviços, projetos em destaque e formulário de contato.
 
+## Demo
+
+- Site publicado: _adicione aqui o link do GitHub Pages/Netlify_
+
 ## Seções
 
 - **Início** — apresentação, CTA e métricas
@@ -37,8 +41,14 @@ Por ser um site estático, não há dependências para instalar.
 ├── index.html    # Estrutura da página
 ├── styles.css    # Estilos e responsividade
 ├── script.js     # Menu, animações, validação e envio do formulário
+├── favicon.svg   # Ícone do site
+├── LICENSE       # Licença MIT
 └── README.md     # Documentação do projeto
 ```
+
+## Licença
+
+Este projeto está sob a licença [MIT](LICENSE).
 
 ## Contato
 
