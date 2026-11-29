@@ -100,20 +100,23 @@
     });
   }
 
-  function setError(field, invalid) {
-    field.classList.toggle("invalid", invalid);
-    field.setAttribute("aria-invalid", String(invalid));
+  function getError(field, value) {
+    if (!value) return "Este campo é obrigatório.";
+    if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      return "Informe um e-mail válido.";
+    }
+    return "";
   }
 
   function validateField(field) {
     const value = field.value.trim();
-    let invalid = value.length === 0;
+    const message = getError(field, value);
+    const invalid = Boolean(message);
+    const errorEl = document.getElementById(field.id + "-error");
 
-    if (field.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      invalid = true;
-    }
-
-    setError(field, invalid);
+    field.classList.toggle("invalid", invalid);
+    field.setAttribute("aria-invalid", String(invalid));
+    if (errorEl) errorEl.textContent = message;
     return !invalid;
   }
 
@@ -121,14 +124,12 @@
 
   fields.forEach(function (field) {
     field.addEventListener("input", function () {
-      if (field.classList.contains("invalid")) {
+      if (field.classList.contains("invalid") || field.value.trim()) {
         validateField(field);
       }
     });
     field.addEventListener("blur", function () {
-      if (field.value.trim()) {
-        validateField(field);
-      }
+      validateField(field);
     });
   });
 
@@ -145,6 +146,8 @@
       return;
     }
 
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+
     const name = document.getElementById("nome").value.trim();
     const email = document.getElementById("email").value.trim();
     const message = document.getElementById("mensagem").value.trim();
@@ -153,6 +156,7 @@
 
     formStatus.textContent = "Mensagem pronta! Abrindo seu aplicativo de e-mail...";
     formStatus.className = "form-status success";
+    if (submitButton) submitButton.disabled = true;
 
     window.location.href =
       "mailto:kaiogustavobrl@gmail.com?subject=" +
@@ -161,5 +165,12 @@
       encodeURIComponent(body);
 
     contactForm.reset();
+    fields.forEach(function (field) {
+      field.classList.remove("invalid");
+      field.setAttribute("aria-invalid", "false");
+      const errorEl = document.getElementById(field.id + "-error");
+      if (errorEl) errorEl.textContent = "";
+    });
+    if (submitButton) submitButton.disabled = false;
   });
 })();

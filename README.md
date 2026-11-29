@@ -42,6 +42,7 @@ Por ser um site estático, não há dependências para instalar.
 ├── styles.css        # Estilos e responsividade
 ├── script.js         # Menu, animações, validação e envio do formulário
 ├── favicon.svg       # Ícone do site
+├── og-image.png      # Imagem de preview social (1200x630)
 ├── site.webmanifest  # Manifesto web/PWA básico
 ├── robots.txt        # Regras para crawlers
 ├── sitemap.xml       # Sitemap para SEO
@@ -52,7 +53,7 @@ Por ser um site estático, não há dependências para instalar.
 ## Checklist antes de publicar
 
 - Substituir `https://SEU-DOMINIO.exemplo/` em `index.html`, `robots.txt` e `sitemap.xml` pela URL real.
-- Adicionar `og-image.png` (1200x630) na raiz e, se desejar, `apple-touch-icon.png`.
+- Personalizar `og-image.png` (1200x630) com sua identidade visual e, se desejar, adicionar `apple-touch-icon.png`.
 - Conferir textos, projetos e links reais antes do deploy.
 
 ## Licença

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Kaio — desenvolvedor de software. Crio aplicações web modernas, rápidas e escaláveis do zero ao deploy.">
   <meta name="theme-color" content="#0b0b10">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://SEU-DOMINIO.exemplo/">
   <meta property="og:title" content="Kaio — Desenvolvedor de software">
@@ -76,8 +77,8 @@
           </dl>
         </div>
 
-        <div class="hero-visual reveal" aria-hidden="true">
-          <div class="code-card">
+        <div class="hero-visual reveal">
+          <div class="code-card" aria-hidden="true">
             <div class="code-card-top">
               <span class="window-dot"></span>
               <span class="window-dot"></span>
@@ -159,31 +160,43 @@
         <div class="section-heading reveal">
           <p class="eyebrow">Portfólio</p>
           <h2>Projetos em destaque</h2>
-          <p class="section-subtitle">Uma amostra do que já construí. Adicione links de demo e repositório quando publicar seus projetos.</p>
+          <p class="section-subtitle">Uma amostra do que já construí. Troque os links pelos seus projetos reais ao publicar.</p>
         </div>
         <div class="cards-grid projects-grid">
           <article class="project-card reveal">
             <div class="project-thumb thumb-one" aria-hidden="true"><span>01</span></div>
             <div class="project-body">
+              <p class="project-type">Aplicação web</p>
               <h3>Plataforma de gestão</h3>
               <p>Dashboard para acompanhar indicadores e gerenciar equipes em tempo real.</p>
               <ul class="tags"><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
+              <div class="project-links">
+                <a class="project-link" href="#contato">Solicitar case <span aria-hidden="true">→</span></a>
+              </div>
             </div>
           </article>
           <article class="project-card reveal">
             <div class="project-thumb thumb-two" aria-hidden="true"><span>02</span></div>
             <div class="project-body">
+              <p class="project-type">E-commerce</p>
               <h3>Loja virtual</h3>
               <p>E-commerce completo com catálogo, carrinho, filtros e checkout integrado.</p>
               <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>API</li></ul>
+              <div class="project-links">
+                <a class="project-link" href="#contato">Solicitar case <span aria-hidden="true">→</span></a>
+              </div>
             </div>
           </article>
           <article class="project-card reveal">
             <div class="project-thumb thumb-three" aria-hidden="true"><span>03</span></div>
             <div class="project-body">
+              <p class="project-type">Site institucional</p>
               <h3>Site institucional</h3>
               <p>Presença digital moderna, acessível e otimizada para mecanismos de busca.</p>
               <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <div class="project-links">
+                <a class="project-link" href="#contato">Solicitar case <span aria-hidden="true">→</span></a>
+              </div>
             </div>
           </article>
         </div>
@@ -205,15 +218,18 @@
         <form class="contact-form reveal" id="contact-form" novalidate>
           <div class="form-row">
             <label for="nome">Nome</label>
-            <input id="nome" name="nome" type="text" placeholder="Seu nome" required autocomplete="name">
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" required autocomplete="name" aria-describedby="nome-error">
+            <p class="field-error" id="nome-error" aria-live="polite"></p>
           </div>
           <div class="form-row">
             <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" placeholder="voce@exemplo.com" required autocomplete="email">
+            <input id="email" name="email" type="email" placeholder="voce@exemplo.com" required autocomplete="email" inputmode="email" aria-describedby="email-error">
+            <p class="field-error" id="email-error" aria-live="polite"></p>
           </div>
           <div class="form-row">
             <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva seu projeto..." required></textarea>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva seu projeto..." required aria-describedby="mensagem-error"></textarea>
+            <p class="field-error" id="mensagem-error" aria-live="polite"></p>
           </div>
           <button class="btn btn-primary btn-block" type="submit">Enviar mensagem <span aria-hidden="true">→</span></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
